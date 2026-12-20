@@ -222,6 +222,19 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .header-row {
   height: 100%;
   display: flex;
@@ -521,6 +534,16 @@ p {
   color: var(--ink-soft);
 }
 
+.btn svg,
+.inline-action svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover svg,
+.inline-action:hover svg {
+  transform: translateX(3px);
+}
+
 .set-row-plus {
   width: 34px;
   height: 34px;
@@ -531,6 +554,11 @@ p {
   justify-content: center;
   color: var(--accent);
   flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.set-row:hover .set-row-plus {
+  transform: rotate(90deg) scale(1.06);
 }
 
 /* CONTROLS BAR */
@@ -1064,10 +1092,20 @@ p {
   background-color: var(--paper);
   border-top: 1px solid var(--line-strong);
   padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
-  transition: opacity 160ms ease-out;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+}
+
+.order-dock.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 body.is-cart-open .order-dock {
+  transform: translateY(100%);
   opacity: 0;
   pointer-events: none;
 }
@@ -1698,9 +1736,111 @@ body.has-dock {
   }
 }
 
+/* MOTION & EDITORIAL REVEALS */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes photoSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.36); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(4px); }
+}
+
+@keyframes dotPop {
+  0% { transform: scale(0.75); }
+  60% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.hero-ledger {
+  animation: fadeRise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-h1 {
+  animation: fadeRise 460ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.hero-aside {
+  animation: fadeRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-media img {
+  animation: photoSettle 680ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+  will-change: transform;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item.is-entering {
+  animation: fadeRise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+.cart-num.is-pop {
+  display: inline-block;
+  animation: cartPop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pin-dot.is-on {
+  animation: dotPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pin-dots.is-err {
+  animation: pinShake 340ms ease-out;
+}
+
+.salon-photo img {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.salon-photo:hover img {
+  transform: scale(1.03);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 
   *,

@@ -427,7 +427,7 @@
           : '+ В заказ';
 
         return `
-          <article class="item">
+          <article class="item is-entering" style="--stagger:${Math.min(idx, 8) * 38}ms">
             <div class="item-top">
               <div class="item-media" data-open-product="${esc(p.id)}">
                 <img src="${esc(p.img)}" alt="${esc(p.title)}" loading="${loadAttr}">
@@ -488,12 +488,14 @@
     if (!dock || !summary) return;
 
     if (totalQty === 0) {
-      dock.hidden = true;
+      dock.classList.remove('is-visible');
+      dock.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('has-dock');
       return;
     }
 
-    dock.hidden = false;
+    dock.classList.add('is-visible');
+    dock.setAttribute('aria-hidden', 'false');
     document.body.classList.add('has-dock');
     const parts = [`Позиций: ${totalQty}`];
     if (finalSum > 0) parts.push(`<strong>${rub(finalSum)}</strong>`);
@@ -513,6 +515,12 @@
     saveCart();
     syncDockAndBadge();
     renderCatalog();
+    const badge = document.getElementById('headerCartCount');
+    if (badge) {
+      badge.classList.remove('is-pop');
+      void badge.offsetWidth;
+      badge.classList.add('is-pop');
+    }
     if (!silent) showToast(`Добавлено: ${p.title}`);
   }
 
@@ -1218,6 +1226,52 @@
     renderSiteCopy();
     renderCatalog();
     syncDockAndBadge();
+    initMotion();
+  }
+
+  function initMotion() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progressEl = document.getElementById('scrollProgress');
+    const heroImg = document.getElementById('heroPhoto');
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        if (progressEl) {
+          progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
+        }
+        if (heroImg && !reduced && window.innerWidth > 900 && scrollTop < 720) {
+          heroImg.style.transform = `translate3d(0, ${(scrollTop * 0.045).toFixed(1)}px, 0)`;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const revealTargets = document.querySelectorAll('.sets-strip, .salon-copy, .salon-visuals, .contacts-ledger-col, .ask-col');
+    if (reduced || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => io.observe(el));
   }
 
   init();
