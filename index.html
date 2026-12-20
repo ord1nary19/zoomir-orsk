@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЗООМИР Орск — Аквариумы, птицы и экзоты на пр. Ленина, 93</title>
+  <meta name="description" content="Зоомагазин «ЗООМИР» в Орске (пр. Ленина, 93). Бесшовные аквариумы, рыбки гуппи от 150 ₽, кореллы собственного разведения, экзоты, корма и декор.">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="wrap header-row">
+      <a href="#top" class="brand" aria-label="ЗООМИР Орск — на главную">
+        <img class="brand-logo" src="assets/img/logo.jpg" alt="ЗООМИР Орск" width="38" height="38">
+        <span class="brand-word">ЗООМИР</span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#showcase">Витрина</a>
+        <a href="#sets">Наборы</a>
+        <a href="#salon">О магазине</a>
+        <a href="#contacts">пр. Ленина, 93</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="openAdminBtn" aria-label="Управление каталогом по PIN-коду">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="3.5" y="8" width="11" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 8V5.8a3 3 0 016 0V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="tool-label">Админка</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Открыть сборщик заказа">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.2 6h11.6l-.9 9.2a1.2 1.2 0 01-1.2 1.1H5.3a1.2 1.2 0 01-1.2-1.1L3.2 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M6.3 6V4.6a2.7 2.7 0 015.4 0V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="tool-label">Заказ</span>
+          <span class="cart-num" id="headerCartCount">0</span>
+        </button>
+
+        <button type="button" class="menu-btn" id="openMenuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="menuSheet">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU SHEET -->
+  <div class="sheet" id="menuSheet" aria-hidden="true">
+    <div class="sheet-scrim" data-close-menu></div>
+    <div class="sheet-body sheet-menu">
+      <div class="sheet-head">
+        <span class="sheet-title">ЗООМИР · Орск</span>
+        <button type="button" class="close-btn" data-close-menu aria-label="Закрыть меню">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="sheet-nav">
+        <a href="#showcase" data-close-menu>Витрина и наличие</a>
+        <a href="#sets" data-close-menu>Готовые наборы</a>
+        <a href="#salon" data-close-menu>О магазине</a>
+        <a href="#contacts" data-close-menu>Адрес и телефон</a>
+      </nav>
+      <div class="sheet-foot">
+        <a href="tel:+79058984747" class="sheet-phone" id="menuPhone">+7 (905) 898-47-47</a>
+        <p class="muted" id="menuAddress">г. Орск, пр. Ленина, 93 · ежедневно 10:00–19:00</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-line btn-full" data-close-menu data-open-admin>Админка магазина (PIN)</button>
+          <a href="https://vk.me/zoomirorsk56" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-full" id="menuVkLink">Написать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- EDITORIAL COVER HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-ledger" id="heroLedger">
+          <span>г. Орск, пр. Ленина, 93</span>
+          <span>Ежедневно 10:00–19:00</span>
+          <a href="tel:+79058984747">+7 (905) 898-47-47</a>
+        </div>
+
+        <h1 class="hero-h1" id="heroTitle">Аквариумы, ручные птицы и экзоты в&nbsp;Орске</h1>
+
+        <div class="hero-split">
+          <div class="hero-aside">
+            <p class="hero-lead" id="heroLead">
+              Бесшовные аквариумы, гуппи по 150 ₽, попугаи собственного разведения, корма и фитолампы. Собираем заказ за минуту — забираете на пр. Ленина, 93.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#showcase" class="btn btn-accent" id="heroPrimaryCta">
+                <span>Перейти к витрине</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="https://vk.me/zoomirorsk56" target="_blank" rel="noopener noreferrer" class="btn btn-line" id="heroSecondaryCta">Написать в ВК</a>
+            </div>
+
+            <div class="hero-note">
+              <span class="hero-note-key">−10%</span>
+              <span id="heroPromoText">Скидка 10% на первый заказ за подписку на группу ВКонтакте</span>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <img id="heroPhoto" src="assets/img/hero-aquarium.jpg" alt="Бесшовный аквариум с живыми растениями и рыбками гуппи — ЗООМИР Орск" width="1376" height="768" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE INTERACTIVE: SHOWCASE + SET BUILDER -->
+    <section class="section" id="showcase">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 class="section-h2">Витрина магазина</h2>
+          <p class="section-note">Отмечайте нужные позиции — список соберётся в готовое сообщение для магазина во ВКонтакте.</p>
+        </div>
+
+        <!-- STARTER SETS STRIP -->
+        <div class="sets-strip" id="sets">
+          <div class="sets-head">
+            <span>Быстрый сбор набора в один тап</span>
+          </div>
+          <div class="sets-list" id="setsList">
+            <!-- Populated from data/site.json -->
+          </div>
+        </div>
+
+        <!-- FILTER & SEARCH CONTROLS -->
+        <div class="controls-bar">
+          <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Категории витрины">
+            <!-- Populated from data/catalog.json -->
+          </div>
+
+          <div class="controls-right">
+            <div class="search-field">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Найти: гуппи, грот, корелла..." autocomplete="off">
+            </div>
+
+            <label class="stock-toggle">
+              <input type="checkbox" id="stockOnlyToggle">
+              <span>В наличии</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- HAIRLINE GALLERY GRID -->
+        <div class="gallery" id="catalogGrid">
+          <!-- Populated from data/catalog.json -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>По этому фильтру позиций нет.</p>
+          <button type="button" class="btn btn-line" id="resetFiltersBtn">Показать всю витрину</button>
+        </div>
+
+        <div class="owner-strip">
+          <p>Владелец может менять цены, статус наличия, фото и добавлять позиции прямо с телефона — без абонентской платы.</p>
+          <button type="button" class="inline-action" data-open-admin>
+            <span>Открыть мобильную админку (PIN 5656)</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALON & OWNER EDITORIAL SPREAD -->
+    <section class="section section-tinted" id="salon">
+      <div class="wrap">
+        <div class="salon-grid">
+          <div class="salon-copy">
+            <h2 class="section-h2" id="aboutTitle">Лично подберём питомца и оборудование под ваш дом</h2>
+            <p class="salon-intro" id="aboutIntro">
+              В «Зоомире» на пр. Ленина, 93 не продают вслепую: подскажем, какие рыбки уживаются в одном аквариуме, подберём свет и покажем, как приручить птенца с первого дня.
+            </p>
+
+            <dl class="salon-ledger" id="aboutLedger">
+              <!-- Populated from data/site.json -->
+            </dl>
+          </div>
+
+          <div class="salon-visuals">
+            <figure class="salon-cover">
+              <img id="ownerBanner" src="assets/img/cover.jpg" alt="Руководитель магазина ЗООМИР Орск Черноземова Инна Александровна" width="1920" height="768" loading="lazy">
+            </figure>
+            <div class="salon-diptych">
+              <figure class="salon-photo">
+                <img src="assets/img/corella.jpg" alt="Ручные кореллы собственного разведения" width="1080" height="1133" loading="lazy">
+                <figcaption>Кореллы собственного разведения</figcaption>
+              </figure>
+              <figure class="salon-photo">
+                <img src="assets/img/guppy.jpg" alt="Яркие гуппи в аквариуме магазина ЗООМИР" width="1080" height="780" loading="lazy">
+                <figcaption>Гуппи — 150 ₽ в наличии</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS LEDGER + QUICK QUESTION -->
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <div class="contacts-grid">
+          <div class="contacts-ledger-col">
+            <h2 class="section-h2">Заходите на пр. Ленина, 93</h2>
+
+            <dl class="info-ledger" id="contactsLedger">
+              <!-- Populated from data/site.json -->
+            </dl>
+
+            <div class="map-links" id="mapLinks">
+              <!-- Populated from data/site.json -->
+            </div>
+          </div>
+
+          <div class="ask-col">
+            <h3 class="ask-title">Быстрый вопрос в магазин</h3>
+            <p class="ask-sub">Спросите о наличии конкретного вида рыбок, попугая или объёма аквариума — текст сразу скопируется для чата ВК.</p>
+
+            <form id="quickAskForm" class="form-stack" novalidate>
+              <div class="field">
+                <label for="askName">Ваше имя</label>
+                <input id="askName" type="text" placeholder="Например, Ольга" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="askTopic">О чём спросить</label>
+                <select id="askTopic">
+                  <option value="Подбор аквариума и оборудования">Подбор аквариума и оборудования</option>
+                  <option value="Наличие рыбок или амфибий">Наличие рыбок или амфибий</option>
+                  <option value="Попугай собственного разведения">Попугай собственного разведения</option>
+                  <option value="Кролики или экзотические питомцы">Кролики или экзотические питомцы</option>
+                  <option value="Корма, фитолампы или декор">Корма, фитолампы или декор</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="askText">Короткий комментарий</label>
+                <textarea id="askText" rows="3" placeholder="Например: нужен аквариум около 100 л и спокойные рыбки"></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent btn-full">Отправить вопрос во ВКонтакте</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="footer-left">
+        <img class="brand-logo brand-logo-sm" src="assets/img/logo.jpg" alt="" width="28" height="28">
+        <span>ЗООМИР · г. Орск, пр. Ленина, 93</span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-link" data-open-admin>Админка (PIN)</button>
+        <a href="https://vk.com/zoomirorsk56" target="_blank" rel="noopener noreferrer" class="footer-link" id="footerVk">vk.com/zoomirorsk56</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ORDER BAR (appears cleanly when items are in order) -->
+  <div class="order-dock" id="orderDock" hidden>
+    <div class="wrap order-dock-inner">
+      <div class="order-dock-summary" id="orderDockSummary"></div>
+      <button type="button" class="btn btn-accent" id="openCartFromDock">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- ORDER / CART SHEET -->
+  <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle" aria-hidden="true">
+    <div class="sheet-scrim" data-close-cart></div>
+    <div class="sheet-body sheet-wide">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="cartSheetTitle">Сборщик заказа</h3>
+        <button type="button" class="close-btn" data-close-cart aria-label="Закрыть заказ">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-scroll" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL SHEET -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+    <div class="modal-scrim" data-close-product></div>
+    <div class="modal-panel modal-product">
+      <button type="button" class="close-btn modal-close-top" data-close-product aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE PIN ADMIN MODAL -->
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" aria-hidden="true">
+    <div class="modal-scrim" data-close-admin></div>
+    <div class="modal-panel modal-admin">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="adminTitle">Управление витриной</h3>
+        <button type="button" class="close-btn" data-close-admin aria-label="Закрыть админку">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-scroll" id="adminBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
